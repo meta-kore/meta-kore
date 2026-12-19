@@ -28,6 +28,14 @@ An AI treasurer for savings circles, built on PayPal Invoicing and Payouts. Buil
 
 A Chrome extension that saves windows of tabs to a searchable shelf and never deletes anything unless asked.
 
+**INTERACTIVE**
+
+**[mozart-in-my-head](https://github.com/meta-kore/mozart-in-my-head)**
+
+<img src="assets/plates/mozart.gif" alt="Plate 11, mozart-in-my-head: one glowing orb is pulled apart by two hands into seven orchestra sections; one section is held to the ear while the others fade, then they are merged back together." width="100%">
+
+Pull Mozart's Symphony No. 40 apart with your hands in VR. A hands-first WebXR music toy for Meta Quest, built with Meta's Immersive Web SDK. [Try it live](https://meta-kore.github.io/mozart-in-my-head/).
+
 **FOUNDATIONS**
 
 **[simple_shell](https://github.com/meta-kore/simple_shell)**

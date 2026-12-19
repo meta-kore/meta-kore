@@ -47,7 +47,7 @@ Each project gets one animated "plate": a figure of how it works, drawn in the s
 - Build: `python scripts/render-plates.py [name ...] [--width 1200]` writes `assets/plates/<name>.gif` (16 colours, 12 fps, about 55 to 155 KB each). `--stills DIR` writes PNG stills for review. Needs ffmpeg and Node with Playwright.
 - `assets/identity/social.png` (1280 x 640) is the repository social preview image; GitHub only accepts it as a manual upload in repository settings.
 
-Plates so far: 01 allowance, 02 kitty, 03 tab-shelf, 04 simple_shell, 05 monty, 06 sorting_algorithms, 07 binary_trees, 08 daily-haiku, 09 actionextract, 10 printf. The hackathon submissions (`allowance`, `kitty`) show their plate on the profile only; their own READMEs are left as submitted.
+Plates so far: 01 allowance, 02 kitty, 03 tab-shelf, 04 simple_shell, 05 monty, 06 sorting_algorithms, 07 binary_trees, 08 daily-haiku, 09 actionextract, 10 printf, 11 mozart-in-my-head. Competition and hackathon entries (`allowance`, `kitty`, `mozart-in-my-head`) show their plate on the profile only; their own READMEs are left as submitted.
 
 ## Marks
 

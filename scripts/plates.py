@@ -510,6 +510,63 @@ def printf(u):
     return frame(10, "PRINTF", "VARIADIC", u, o)
 
 
+# ---------------------------------------------------------------- 11 mozart-in-my-head
+def _wave(cx, cy, w, amp, f, phase, op=1.0, sw=2.5, col=PAPER):
+    pts = []
+    for i in range(25):
+        t = i / 24
+        x = cx - w / 2 + w * t
+        y = cy + amp * math.sin(2 * math.pi * (f * t) + phase) * math.sin(math.pi * t)
+        pts.append(f"{x:.1f},{y:.1f}")
+    o = f' opacity="{op:.2f}"' if op < 1 else ""
+    return f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"{o}/>'
+
+
+def mozart(u):
+    o = []
+    n, cy = 7, 215
+    slots = [(800 + (i - 3) * 160, cy + abs(i - 3) * 16) for i in range(n)]
+    ear = (250, 120)
+    pull = ease(u / 0.2)                       # one orb comes apart into seven sections
+    out = 1.0 - ease((u - 0.8) / 0.15)         # and is rebuilt at the end
+    spread = pull * out if u < 0.5 else out
+    listen = ease((u - 0.28) / 0.1) * (1 - ease((u - 0.58) / 0.1))  # one section goes to the ear
+    pick = 2                                   # flute and oboes
+    spin = u * 2 * math.pi * 6
+    # the ear
+    o.append(circle(ear[0], ear[1], 22, PAPER, "none", 2.5, 0.25 + 0.75 * listen))
+    o.append(f'<path d="M{ear[0] + 4},{ear[1] - 8} q10,8 0,16" fill="none" stroke="{PAPER}" stroke-width="2.5" opacity="{0.25 + 0.75 * listen:.2f}"/>')
+    # sections
+    for i, (sx, sy) in enumerate(slots):
+        x, y = lerp(800, sx, spread), lerp(cy, sy, spread)
+        a, op = 1.0, 1.0
+        if i == pick:
+            x, y = lerp(x, ear[0] + 60, listen), lerp(y, ear[1] + 30, listen)
+        else:
+            a = 1 - 0.85 * listen
+            op = 1 - 0.65 * listen
+        r = lerp(0, 42, ease(spread * 3)) if spread < 1 else 42
+        if spread > 0.02:
+            o.append(circle(x, y, r, PAPER, INK, 3, op))
+            o.append(_wave(x, y, 2 * r - 16, 14 * a, 1.5 + (i % 3) * 0.5, spin + i, op, 2.5))
+    # the whole orb, while the sections are together
+    whole = 1 - ease(spread * 4)
+    if whole > 0.01:
+        o.append(circle(800, cy, 52, PAPER, INK, 3, whole))
+        o.append(circle(800, cy, 62, ASH, "none", 1.5, whole))
+        for k in range(3):
+            o.append(_wave(800, cy, 86, 16 - k * 4, 1.5 + k * 0.5, spin + k * 1.7, whole, 2.5))
+    # hands pulling it apart
+    if u < 0.24:
+        h = 70 + 190 * pull
+        for sgn in (-1, 1):
+            o.append(circle(800 + sgn * h, cy, 9, PAPER, PAPER, 1, 1 - ease((u - 0.19) / 0.05)))
+    cap = "PULL APART" if u < 0.26 else ("HEAR ONE ALONE" if u < 0.7 else ("PUT BACK TOGETHER" if u < 0.97 else "PULL APART"))
+    o.append(T(cap, 140, 340))
+    o.append(T("7 SECTIONS", 1460, 340, anchor="end"))
+    return frame(11, "MOZART-IN-MY-HEAD", "WEBXR", u, o)
+
+
 # name -> (frames, draw, file stem)
 PLATES = {
     "allowance": (36, allowance),
@@ -522,4 +579,5 @@ PLATES = {
     "daily-haiku": (48, haiku),
     "actionextract": (48, actionextract),
     "printf": (60, printf),
+    "mozart": (72, mozart),
 }
